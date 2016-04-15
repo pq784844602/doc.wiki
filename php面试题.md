@@ -25,6 +25,31 @@ PHP中的Session在默认情况下是使用客户端的Cookie来保存Session ID
 require一个文件存在错误的话，那么程序就会中断执行了，并显示致命错误,这个函数通常放在 PHP 程序的最前面。
 include一个文件存在错误的话，那么程序不会中端，而是继续执行，并显示一个警告错误，这个函数一般是放在流程控制的处理部分中。
 
+7.写一个函数，能够遍历一个文件夹下的所有文件和子文件夹。
+function listDir($dir = '.'){
+	if ($handle = opendir($dir)) {
+		while (false !== ($file = readdir($handle))) {
+			if($file == '.' || $file == '..'){
+				continue;
+			}
+			if(is_dir($sub_dir = realpath($dir.'/'.$file))){
+				echo 'FILE in PATH:'.$dir.':'.$file.'<br>';
+				listDir($sub_dir);
+			}else{
+				echo 'FILE:'.$file.'<br>';
+			}
+		}
+		closedir($handle);
+	}
+}
+8、写一个排序算法，可以是冒泡排序或者是快速排序，假设待排序对象是一个维数组。
 
- 
+9、MySQL数据库中的字段类型varchar和char的主要区别是什么?那种字段的查找效率要高，为什么?
+答：Varchar是变长，节省存储空间，char是固定长度。查找效率要char型快，因为varchar是非定长，必须先查找长度，然后进行数据的提取，比char定长类型多了一个步骤，所以效率低一些
+
+10、mysql innodb myisam 区别
+答：http://blog.sina.com.cn/s/blog_6e322ce70100xwve.html
+
+11、mysql性能优化
+
 
