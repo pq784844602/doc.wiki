@@ -44,6 +44,7 @@ function listDir($dir = '.'){
 	}
 }
 8、写一个排序算法，可以是冒泡排序或者是快速排序，假设待排序对象是一个维数组。
+答：
 //冒泡排序（一维数组）
  function bubble_sort($arr){
       $count = count($arr);
@@ -97,4 +98,4 @@ function listDir($dir = '.'){
 答：http://blog.sina.com.cn/s/blog_6e322ce70100xwve.html
 
 11、mysql性能优化
-
+答：http://blog.csdn.net/waferleo/article/details/7179009
